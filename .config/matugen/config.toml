@@ -97,4 +97,8 @@ output_path = '~/.config/micro/colorschemes/matugen.micro'
 
 [templates.yoake]
 input_path = '~/.config/matugen/templates/yoake.json'
-output_path = '~/.config/com.aveline.yoake-gui/themes/matugen.json'
+output_path = '~/.config/Yoakeland-Early/themes/matugen.json'
+
+[templates.serafin]
+input_path = '~/.config/matugen/templates/serafin.toml'
+output_path = '~/.config/serafin/theme.toml'

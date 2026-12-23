@@ -1,5 +1,6 @@
 local commands = {
     "dbus-update-activation-environment --all",
+    "gnome-keyring-daemon --start --components=secrets",
     "hypridle",
     "localsendd &",
     "qs -n -c isra",

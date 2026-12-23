@@ -86,6 +86,7 @@ hl.bind(mainMod .. " + CTRL + 0", hl.dsp.window.move({
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("qs ipc -c isra call lockscreen lock"))
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("hyprctl dispatch exit 0"))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("missioncenter"))
+hl.bind(mainMod .. " + CTRL + SHIFT + Escape", hl.dsp.exec_cmd("sh ~/.config/hypr/scripts/panic.sh"))
 
 -- Quickshell
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd('qs -c isra ipc call quicksettings toggle'))

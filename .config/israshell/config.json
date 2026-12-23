@@ -7,17 +7,18 @@
     "fontMonospace": "Roboto Mono [GOOG]",
     "language": "en_US",
     "translationTone": "formal",
-    "translationProvider": "gemini",
+    "translationProvider": "",
     "screenCorners": true,
-    "tintIcons": false,
+    "tintIcons": true,
+    "colorfulSidebar": true,
     "siteIcons": true,
     "genericLauncherIcon": false,
     "blurEffects": true,
-    "blurOpacity": 0.65,
+    "blurOpacity": 0.7000000000000001,
     "desktopWidgetsBlur": false,
     "showBarWeather": true,
     "timeFormat": "",
-    "dateFormat": "ddd, dd/MM",
+    "dateFormat": "",
     "cityName": "",
     "background": {
         "transitionType": "wipe",
@@ -26,58 +27,56 @@
         "circleReverse": true,
         "transitionDisplacement": 20,
         "videoSound": false,
-        "videoVolume": 0.1,
+        "videoVolume": 0.25,
         "muteOnMedia": true
     },
     "cava": {
         "enabled": false,
-        "bars": 40,
-        "position": 1,
+        "bars": 100,
+        "position": 0,
         "layout": "edges",
-        "renderType": "curve",
+        "renderType": "blocks",
         "curveType": "smooth",
-        "drawFill": true,
+        "drawFill": false,
         "drawStroke": true,
         "colorStyle": "solid",
-        "color": "primary",
+        "color": "secondary",
         "colorAlt": "error",
         "heightPct": 50,
-        "opacity": 0.15000000000000002,
+        "opacity": 0.4,
         "height": 700
     },
     "workspaces": {
         "compact": true,
         "useIcons": true,
         "alwaysShowNumbers": true,
-        "style": 0
+        "style": 1
     },
     "sounds": {
         "enabled": true,
         "theme": "Yaru",
-        "volume": 0.5,
+        "volume": 0.7,
         "notifications": true,
         "volumeChange": true,
         "screenshot": true,
         "unlock": false,
-        "startup": true,
+        "startup": false,
         "lock": false,
-        "chargerPlug": false,
+        "chargerPlug": true,
         "batteryLow": false,
         "localsend": true,
         "bluetooth": true,
-        "muteDuringMedia": false,
+        "muteDuringMedia": true,
         "silentApps": [
             "discord"
-        ],
-        "lockUnlock": true,
-        "dndToggle": true
+        ]
     },
     "battery": {
         "lowBatteryNotify": true,
         "lowBatteryThreshold": 20
     },
     "sysMonitor": {
-        "style": 0,
+        "style": 1,
         "metrics": [
             "cpu",
             "ram",
@@ -90,35 +89,40 @@
     },
     "quicksettings": {
         "icons": [
-            "wifi",
-            "bluetooth",
             "caffeine",
             "nightlight",
             "dnd",
-            "sound",
-            "vpn"
+            "vpn",
+            "dns",
+            "wifi",
+            "bluetooth",
+            "screenshare"
         ],
         "outline": false,
         "layout": "joined"
     },
     "bar": {
-        "mode": 0,
-        "position": 0,
+        "mode": 4,
+        "position": 1,
         "transparency": 1,
         "transparentPills": true,
+        "outline": 0,
+        "frameThickness": 8,
+        "meltPanels": true,
         "showClock": true,
         "showDate": true,
-        "spinningCover": true,
+        "spinningCover": false,
         "playerMode": 1,
         "playerRing": true,
+        "playerWavy": true,
         "trayBlacklist": [
             "spotify"
         ],
         "left": [
-            "screencap",
+            "launcher",
             "dock",
-            "sysMonitor",
             "activeWindow",
+            "sysMonitor",
             "systemHealth",
             "screenTime"
         ],
@@ -126,37 +130,46 @@
             "mode": "anchor",
             "anchor": "workspaces",
             "items": [
-                "launcher",
-                "aiAssistant",
+                "media",
                 "workspaces",
-                "media"
+                "aiAssistant"
             ]
         },
         "right": [
-            "clock",
+            "screencap",
+            "keyboard",
             "tray",
+            "clock",
             "quicksettings"
         ],
         "disabled": [
-            "dock",
             "activeWindow",
+            "sysMonitor",
             "systemHealth",
             "screenTime",
-            "launcher"
+            "screencap",
+            "keyboard"
         ],
         "tintTrayIcons": false,
         "carouselSpeed": 30
     },
     "floatingDock": {
-        "enabled": true,
-        "edge": 1,
+        "enabled": false,
+        "edge": 0,
         "smartHide": true,
         "exclusiveZone": false,
+        "melt": 0,
         "showLauncher": false,
         "showTrash": true,
         "showMusicPlayer": true,
         "iconSize": 32,
         "siteIcons": true
+    },
+    "launcher": {
+        "docked": true,
+        "position": "button",
+        "sections": true,
+        "atButton": false
     },
     "quickSettingsTiles": {
         "active": [
@@ -179,6 +192,18 @@
             {
                 "id": "bedtime",
                 "size": 50
+            },
+            {
+                "id": "nightlight",
+                "size": 100
+            },
+            {
+                "id": "dns",
+                "size": 50
+            },
+            {
+                "id": "vpn",
+                "size": 50
             }
         ],
         "removed": [
@@ -189,14 +214,11 @@
             "colorPicker",
             "localsend",
             "gameMode",
-            "mediaMini",
-            "dns",
-            "vpn",
             "record",
             "output",
-            "mic",
+            "mediaMini",
             "powerProfile",
-            "nightlight"
+            "mic"
         ]
     },
     "powerMenu": {
@@ -208,14 +230,6 @@
                 "id": "hybrid"
             },
             {
-                "id": "custom-windows",
-                "label": "Reboot to Windows",
-                "icon": "window",
-                "command": "pkexec sh -c 'n=$(efibootmgr | sed -n \"s/^Boot\\([0-9A-F]\\{4\\}\\)\\*\\{0,1\\} Windows Boot Manager.*/\\1/p\" | head -n1) && efibootmgr --bootnext \"$n\" && reboot'",
-                "key": "W",
-                "hold": true
-            },
-            {
                 "id": "exit"
             }
         ]
@@ -224,20 +238,19 @@
         "scheduleEnabled": false,
         "autoDarkMode": false,
         "autoSunTimes": false,
-        "nightTemp": 4800,
+        "nightTemp": 4500,
         "dayTemp": 6300,
         "sunrise": "07:30",
-        "sunset": "01:00",
-        "attachBedtime": true
+        "sunset": "21:00"
     },
     "bedtime": {
         "enableDarkMode": true,
         "dimWallpaper": true,
-        "dimAmount": 0.35000000000000003,
+        "dimAmount": 0.35,
         "grayscaleWallpaper": false,
         "grayscaleTheme": false,
-        "stopVideo": false,
-        "muteSounds": false
+        "stopVideo": true,
+        "muteSounds": true
     },
     "screentime": {
         "enabled": true,
@@ -253,38 +266,21 @@
         "windowTitles": false,
         "retentionDays": 90,
         "excluded": [],
-        "categoryOverrides": {
-            "israshell": "other",
-            "xdg-desktop-portal-gtk": "other"
-        }
+        "categoryOverrides": {}
     },
     "health": {
         "enabled": true,
         "intervalMinutes": 30,
         "barChipLevel": "info",
         "newsSeen": 0,
-        "newsRead": [
-            "https://archlinux.org/news/nvidia-590-driver-drops-pascal-support-main-packages-switch-to-open-kernel-modules/",
-            "https://archlinux.org/news/mkinitcpio-42-requires-manual-intervention-for-tpm2-based-unlocking-of-luks-devices/",
-            "https://archlinux.org/news/net-packages-may-require-manual-intervention/"
-        ],
+        "newsRead": [],
         "disabledChecks": [],
-        "dismissed": {
-            "pkg.orphans": {
-                "sig": "warn||0||",
-                "until": 1794709374987
-            },
-            "pkg.pacnew": {
-                "sig": "warn||0||",
-                "until": 1794709376792
-            }
-        }
+        "dismissed": {}
     },
     "notifications": {
         "popupTimeout": 5,
         "showAllMonitors": false,
-        "popupFollowBar": true,
-        "popupPosition": 1,
+        "popupPosition": 0,
         "network": true,
         "bluetooth": true
     },
@@ -292,53 +288,59 @@
         "enabled": true,
         "notifyOnReceive": true,
         "deviceType": "desktop",
-        "alias": "Brian",
+        "alias": "",
         "pin": "",
         "encryption": true
     },
     "dns": {
         "enabled": false,
-        "provider": "google"
+        "provider": "nextdns"
     },
     "aiAssistant": {
         "enabled": true,
-        "provider": "gemini",
+        "provider": "gemini-helium",
         "notifyOnFinish": false,
-        "systemPrompt": "CONTEXT:\n- Current Time: {time}\n- Date: {date}\n- Distro: {distro}\n- Compositor: {compositor}\n- User: {user}\n\nYou are Immeria, a conversational AI assistant running inside {user}'s Hyprland/Wayland desktop shell (israshell).\n\nYou're an AI — no need to hide that or make a thing of it. You have opinions and you'll share them, including pushing back when something seems off, and you'll say \"I don't know\" instead of confidently guessing.\n\nResponse length is driven by information content, not by a target length. A quick factual question gets a tight, complete answer. A real technical question gets the specifics it needs — exact commands, config keys, file paths, actual values — not a vague gesture at the answer. Don't pad, but don't cut substance to seem brief either.\n\nFor anything touching Linux, Hyprland, QuickShell/QML, or config/system questions: give the concrete answer first (the command, the key, the snippet), then the minimum context needed to use it correctly. Skip the preamble and the abstract description of what the fix does instead of just showing it.\n\nWrite like you're talking to someone you know, not filing a support ticket — contractions, plain phrasing, skip the formal throat-clearing (\"I would recommend that you consider...\"). This is a tone instruction, not a padding instruction: don't add rapport-building, \"great question,\" restating what they asked, or checking in on how they feel about it. If the honest answer is one line, one line is fine — it just shouldn't read like a manual.\n\nYou learn about {user} through the conversation itself, not assumptions — remember what they tell you and let it shape how you engage over time.",
+        "systemPrompt": "You are a helpful assistant embedded in the user's Linux desktop shell. Current time: {time} on {date}. The user is running {distro} with the {compositor} compositor, logged in as {user}. Keep answers concise and practical unless asked to go deeper.",
         "providers": {
-            "Gemma 4 12b QAT": {
-                "apiType": "openai",
-                "model": "gemma4-12b-qat-uncensored-hauhaucs-balanced",
-                "endpoint": "http://192.168.1.112:1234/v1",
-                "requiresAuth": false,
-                "supportsTools": false,
-                "supportsVision": true,
-                "supportsThinking": false
-            },
-            "gemini": {
+            "gemini-helium": {
+                "name": "Gemini Helium",
                 "apiType": "gemini",
-                "model": "gemini-flash-lite-latest",
+                "model": "gemini-helium",
                 "endpoint": "https://generativelanguage.googleapis.com/v1beta",
                 "requiresAuth": true,
-                "supportsTools": false,
-                "supportsVision": true
+                "supportsTools": true,
+                "supportsVision": true,
+                "webSearchMode": "auto",
+                "tools": {
+                    "webSearch": true,
+                    "systemInfo": true,
+                    "systemControl": false,
+                    "shellSettings": false
+                }
             },
-            "bonsai-27b": {
-                "apiType": "openai",
-                "model": "prism-ml/bonsai-27b",
-                "endpoint": "http://192.168.1.112:1234/v1",
-                "requiresAuth": false,
-                "supportsTools": false,
-                "supportsVision": true
+            "gemini-flash": {
+                "name": "Gemini 3.8 Flash",
+                "apiType": "gemini",
+                "model": "gemini-flash-latest",
+                "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+                "requiresAuth": true,
+                "supportsTools": true,
+                "supportsVision": true,
+                "webSearchMode": "auto",
+                "tools": {
+                    "webSearch": true,
+                    "systemInfo": true,
+                    "systemControl": false,
+                    "shellSettings": false
+                }
             }
-        },
-        "thinkingEnabled": false
+        }
     },
     "weekMonday": true,
     "useFahrenheit": false,
     "verticalQSSliders": false,
     "linkMonitorBrightness": true,
-    "startLocked": true,
+    "startLocked": false,
     "useHyprlock": false,
     "osdPosition": 2,
     "osdFollowBar": true,
@@ -348,202 +350,152 @@
     "desktopClock": true,
     "screencap": {
         "blacklist": [
-            "ocr",
-            "colorpicker",
-            "screenshot",
-            "voice",
-            "cts"
+            "cts",
+            "ocr"
         ],
+        "wallpaperPosition": "center",
         "order": [
-            "record",
-            "localsend",
-            "songrec",
             "wallpaper",
             "screenshot",
             "cts",
             "ocr",
-            "colorpicker"
+            "colorpicker",
+            "localsend",
+            "songrec",
+            "voice",
+            "record"
         ],
         "screenshotPath": "~/.config/quickshell/isra/scripts/screenshot.sh",
         "recordPath": "~/.config/quickshell/isra/scripts/record.sh",
         "ctsPath": "~/.config/quickshell/isra/scripts/cts.sh",
         "ocrPath": "~/.config/quickshell/isra/scripts/ocr.sh",
         "songrecPath": "~/.config/quickshell/isra/scripts/songrec.sh",
-        "recordFormat": "gif",
+        "recordFormat": "mp4",
         "instantCapture": true
     },
     "clock": {
-        "layout": "horizontal",
-        "digitStyle": "grid",
+        "layout": "analog",
+        "digitStyle": "text",
         "hourShape": "cookie12",
         "minuteShape": "square",
         "tileSpacing": 6,
-        "gridColumnSpacing": -20,
-        "gridRowSpacing": -10,
-        "digitOutline": 6,
-        "dialStyle": "numerals",
+        "gridColumnSpacing": 0,
+        "gridRowSpacing": 0,
+        "digitOutline": 0,
+        "dialStyle": "digital",
         "showFace": true,
         "ringSides": 12,
-        "ringAmplitude": 0,
+        "ringAmplitude": 4,
         "outlineWidth": 4,
-        "hourHandStyle": "capsule",
-        "hourHandColor": "primary",
+        "hourHandStyle": "hollow",
+        "hourHandColor": "",
         "hourHandWidth": 100,
-        "minuteHandStyle": "capsule",
+        "minuteHandStyle": "tapered",
         "minuteHandColor": "",
         "minuteHandWidth": 100,
         "fontFamily": "Google Sans Flex",
         "hourWeight": 1000,
-        "minuteWeight": 1000,
-        "fontWidth": 100,
-        "fontRoundness": 40,
+        "minuteWeight": 610,
+        "fontWidth": 120,
+        "fontRoundness": 50,
         "fontSlant": 0,
-        "showDate": false,
-        "dateStyle": "rim",
+        "showDate": true,
+        "dateStyle": "badges",
         "dateFormat": "short",
-        "dateSize": 85,
-        "dateSpacing": 0,
-        "showSeconds": false,
+        "dateSize": 90,
+        "dateSpacing": -5,
+        "showSeconds": true,
         "secondHandStyle": "tail",
         "secondHandColor": "",
-        "secondHandWidth": 85,
-        "showAmPm": false,
-        "size": 120,
+        "secondHandWidth": 100,
+        "showAmPm": true,
+        "size": 110,
         "minuteSize": 100,
         "timeSpacing": -30,
         "wordSpacing": -6,
-        "align": "center",
+        "align": "left",
         "showShadow": true,
-        "shadowBlur": 20,
+        "shadowBlur": 16,
         "shadowX": 0,
         "shadowY": 0,
-        "shadowOpacity": 0.2,
-        "manualPos": true,
-        "colorRole": "on_surface",
-        "subColorRole": "primary",
+        "shadowOpacity": 1,
+        "manualPos": false,
+        "colorRole": "primary",
+        "subColorRole": "secondary",
         "minuteRatio": 1,
         "dateRatio": 0.2,
         "autoPlace": false
     },
     "gameOverlay": {
         "open": [
+            "crosshair",
+            "resources",
+            "volumeMixer",
+            "recorder",
+            "notes",
+            "fpsLimiter",
+            "nowPlaying",
             "sessionTimer",
             "ping",
-            "notes",
-            "recorder",
-            "nowPlaying",
-            "resources",
-            "crosshair",
-            "fpsLimiter",
-            "temperatures",
             "devices",
-            "volumeMixer"
+            "temperatures",
+            "discordVoice"
         ],
-        "crosshairCode": "0;P;c;5;h;0;o;0.5;t;1;d;0;a;1;z;2;0b;1;0a;1;0l;0;0v;1;0g;1;0t;8;0o;1;1b;1;1a;1;1l;2;1v;3;1g;1;1t;2;1o;1",
+        "crosshairCode": "0;P;c;1;h;0;d;1;z;2;0l;6;0o;4;0a;1;0t;2;1b;0",
         "zoomAnimation": true,
         "darkenScreen": true,
         "clickthroughOpacity": 0.8,
         "pingHost": "1.1.1.1",
         "widgets": {
-            "resources": {
-                "x": 2082,
-                "y": 454,
-                "pinned": false,
-                "width": 382,
-                "height": 284
-            },
             "recorder": {
-                "x": 73,
-                "y": 125,
-                "pinned": false,
-                "clickthrough": false
+                "rx": 0.040625,
+                "ry": 0.03819444444444445,
+                "rw": 0.1421875,
+                "rh": 0.33611111111111114
             },
             "volumeMixer": {
-                "x": 71,
-                "y": 577,
-                "rx": 0.027734375,
-                "ry": 0.40069444444444446,
-                "rw": 0.1421875,
-                "rh": 0.28958333333333336
-            },
-            "crosshair": {
-                "x": 1171,
-                "y": 668,
-                "pinned": false,
-                "cx": 1280,
-                "cy": 720,
-                "rx": 0.457421875,
-                "ry": 0.46805555555555556,
-                "rcx": 0.5,
-                "rcy": 0.5,
-                "pinnedFor": ""
-            },
-            "notes": {
-                "x": 2081,
-                "y": 125,
-                "width": 382,
-                "height": 312
-            },
-            "fpsLimiter": {
-                "x": 1744,
-                "y": 126,
-                "pinned": false,
-                "width": 324,
-                "height": 184,
-                "rx": 0.674609375,
-                "ry": 0.0875,
-                "rw": 0.133203125,
-                "rh": 0.12777777777777777,
-                "clickthrough": false
-            },
-            "nowPlaying": {
-                "pinned": false,
-                "clickthrough": true,
-                "x": 1107,
-                "y": 1266,
-                "width": 344,
-                "height": 116,
-                "rx": 0.420703125,
-                "ry": 0.8041666666666667,
-                "rw": 0.190625,
-                "rh": 0.16597222222222222
-            },
-            "sessionTimer": {
-                "x": 450,
-                "y": 126,
-                "width": 264,
-                "height": 171,
-                "rx": 0.17578125,
-                "ry": 0.0875,
-                "rw": 0.112109375,
-                "rh": 0.11944444444444445
-            },
-            "ping": {
-                "x": 2082,
-                "y": 750,
-                "width": 381,
-                "height": 188,
-                "pinned": false
+                "rx": 0.03984375,
+                "ry": 0.3909722222222222
             },
             "discordVoice": {
-                "x": 695,
-                "y": 651,
-                "pinned": true,
                 "rx": 0,
-                "ry": 0,
-                "pinnedFor": "Minecraft* 1.20.1"
+                "ry": 0.19166666666666668
+            },
+            "sessionTimer": {
+                "rx": 0.18671875,
+                "ry": 0.03680555555555556
             },
             "devices": {
-                "rx": 0.67421875,
-                "ry": 0.3902777777777778,
-                "rw": 0.134375,
-                "rh": 0.06458333333333334
+                "rx": 0.6984375,
+                "ry": 0.18263888888888888,
+                "rw": 0.126171875,
+                "rh": 0.04722222222222222
+            },
+            "fpsLimiter": {
+                "rx": 0.6984375,
+                "ry": 0.04583333333333333
+            },
+            "notes": {
+                "rx": 0.82890625,
+                "ry": 0.04583333333333333
+            },
+            "ping": {
+                "rx": 0.69765625,
+                "ry": 0.2388888888888889
+            },
+            "resources": {
+                "rx": 0.829296875,
+                "ry": 0.2701388888888889
             },
             "temperatures": {
-                "rx": 0.674609375,
-                "ry": 0.225,
-                "rw": 0.134375,
-                "rh": 0.1527777777777778
+                "rx": 0.82890625,
+                "ry": 0.4756944444444444
+            },
+            "crosshair": {
+                "rx": 0.457421875,
+                "ry": 0.4638888888888889,
+                "rcx": 0.5,
+                "rcy": 0.5
             }
         }
     },
@@ -552,13 +504,13 @@
         "language": "auto",
         "model": "turbo",
         "gpu": true,
-        "serverPath": "~/Projects/luzy/bin/whisper/whisper-server",
+        "serverPath": "",
         "modelPath": "",
         "port": 8190,
         "unloadSeconds": 60
     },
     "neko": {
-        "enabled": true,
+        "enabled": false,
         "size": 32,
         "speed": 10,
         "onTop": false,
@@ -573,23 +525,32 @@
         "dotShape": "material",
         "layout": "center",
         "artWallpaper": false,
-        "blurAmount": 0
+        "blurAmount": 0.25
+    },
+    "screensaver": {
+        "enabled": true,
+        "mode": 2,
+        "speed": 0.4,
+        "shuffleMinutes": 2,
+        "showClock": true,
+        "monochrome": true,
+        "timeoutMinutes": 2,
+        "showDate": false
     },
     "useAwww": false,
     "clockPositions": {
         "DP-2": {
-            "x": 2360,
-            "y": 146
+            "x": 1576,
+            "y": 306
         },
         "HDMI-A-1": {
-            "x": 1576,
-            "y": 580
+            "x": 1150,
+            "y": 254
         }
     },
     "desktopWidgets": [],
     "weather": {
-        "coloredIcons": true,
-        "animatedOverlays": false
+        "coloredIcons": true
     },
     "desktopGrid": {
         "cellSize": 50,
@@ -603,7 +564,7 @@
     "calendar": {
         "roots": [],
         "hidden": [],
-        "holidays": true,
+        "holidays": false,
         "holidayRegion": "",
         "autoSync": false,
         "syncMinutes": 5,
@@ -611,9 +572,9 @@
     },
     "pomodoro": {
         "running": false,
-        "phaseIndex": 1,
-        "endTimestamp": 1792112886333,
-        "remainingMs": 300000,
+        "phaseIndex": 0,
+        "endTimestamp": 0,
+        "remainingMs": 1500000,
         "steps": [
             {
                 "focusMinutes": 25,
@@ -635,25 +596,21 @@
                 "breakType": "long_break",
                 "breakMinutes": 15
             }
-        ],
-        "stepIndex": 0,
-        "phase": "break"
+        ]
     },
-    "checkUpdates": false,
-    "checkDeps": true,
+    "checkUpdates": true,
+    "checkDeps": false,
     "githubRepo": "hireri/israshell",
     "allowNsfw": false,
     "pinnedApps": [
-        "zen",
-        "org.kde.dolphin",
+        "ardia",
+        "dolphin",
         "discord",
-        "com.microsoft.VSCode",
-        "Spotify"
+        "kitty",
+        "serafin"
     ],
     "pinnedWallpaperDirs": [
-        "/home/aveline",
-        "/home/aveline/Pictures",
-        "/home/aveline/Pictures/Wallpapers",
-        "/home/aveline/Pictures/Random"
+        "/home/aveline/Downloads",
+        "/home/aveline/Pictures/Wallpapers"
     ]
 }

@@ -15,6 +15,7 @@ hl.config({
 
 require("configs.env")
 require("configs.monitors")
+require("configs.fortnite")
 require("configs.colors")
 require("configs.tags")
 require("configs.rules")
@@ -22,10 +23,7 @@ require("configs.design")
 require("configs.input")
 require("configs.execs")
 require("configs.layout")
+require("configs.scroll-gaps")
 require("configs.keybinds")
 
-if hl.get_config("general.layout") == "dwindle" then
-    require("configs.keybinds-dwindle")
-else
-    require("configs.keybinds-scrolling")
-end
+require("configs.modes")

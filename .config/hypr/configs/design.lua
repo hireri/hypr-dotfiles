@@ -18,10 +18,11 @@ hl.config({
             popups = true,
             special = true,
             new_optimizations = true,
-            size = 10,
-            passes = 3,
+            size = 4,
+            passes = 2,
             brightness = 1,
-            vibrancy_darkness = 0.5
+            variant = "haze",
+            vibrancy_darkness = 0.5,
         }
     }
 })

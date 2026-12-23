@@ -57,6 +57,11 @@ function weather
     curl -s "wttr.in/$argv?format=3"
 end
 
+function __run_mommy --on-event fish_postexec
+    set -l last_status $status
+    command -v mommy >/dev/null; and mommy -s $last_status
+end
+
 function fish_prompt
     set -l last_status $status
 

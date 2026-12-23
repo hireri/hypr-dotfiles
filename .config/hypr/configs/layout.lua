@@ -1,7 +1,8 @@
 hl.config({
     general = {
         gaps_in = 6,
-        gaps_out = 12,
+        -- scrolling adds gaps_in to the left/right screen edge, so shave it off there
+        gaps_out = { top = 12, right = 6, bottom = 12, left = 6 },
         border_size = 1,
         no_focus_fallback = true,
         resize_on_border = true,
